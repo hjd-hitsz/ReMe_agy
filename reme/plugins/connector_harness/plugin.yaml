@@ -1,6 +1,7 @@
 requires:
   - context
 backends:
+  - components.watcher.antigravity
   - components.watcher.claude_code
   - components.watcher.codex
   - components.watcher.hermes
@@ -18,6 +19,7 @@ defaults:
             - claude_code
             - openclaw
             - hermes
+            - antigravity
           image_ttl_days: 7
           session_ttl_days: 90
     connector:
@@ -43,6 +45,12 @@ defaults:
         backend: hermes
         settings:
           root: ${REME_HERMES_HOME:-~/.hermes}
+        refs:
+          store: harness
+      local_antigravity:
+        backend: antigravity
+        settings:
+          root: ${REME_ANTIGRAVITY_BRAIN:-~/.gemini/antigravity/brain}
         refs:
           store: harness
   jobs:
@@ -76,6 +84,14 @@ defaults:
           refs:
             connector: local_hermes
       expose: false
+    watch_antigravity:
+      description: Collect Antigravity conversation transcripts.
+      enabled: false
+      steps:
+        - backend: collect_connector_step
+          refs:
+            connector: local_antigravity
+      expose: false
     cleanup_resources:
       description: Clean expired copies of session transcripts and images.
       steps:
@@ -98,6 +114,10 @@ defaults:
       on_start: true
     watch_hermes:
       job: watch_hermes
+      cron: '* * * * *'
+      on_start: true
+    watch_antigravity:
+      job: watch_antigravity
       cron: '* * * * *'
       on_start: true
     cleanup_resources:

@@ -80,6 +80,7 @@ class JsonlSettings(WatcherSettings):
 
 class BaseJsonlWatcher(BaseHarnessWatcher):
     pattern: str
+    session_from_top_dir: bool = False
     _reader = None
 
     settings_model = JsonlSettings
@@ -307,7 +308,8 @@ class BaseJsonlWatcher(BaseHarnessWatcher):
                     header = next((line for line in BytesIO(data) if not line.isspace()), None)
                     if header is None:
                         continue
-                    session = self.session_id(decode_json(header), key or chunk.path.stem)
+                    fallback = key or (chunk.path.parts[0] if self.session_from_top_dir else chunk.path.stem)
+                    session = self.session_id(decode_json(header), fallback)
                     if key is not None and session != key:
                         raise ValueError("JSONL session changed at an existing path")
                     key = session

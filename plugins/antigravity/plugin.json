@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "reme-agy",
+  "displayName": "ReMe Memory",
+  "version": "0.1.0",
+  "description": "Embedding-free cross-session memory for Antigravity powered by ReMe (global preferences and project summaries).",
+  "author": {
+    "name": "hjd-hitsz"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/hjd-hitsz/ReMe_agy",
+  "keywords": [
+    "memory",
+    "reme",
+    "antigravity",
+    "mcp"
+  ]
+}

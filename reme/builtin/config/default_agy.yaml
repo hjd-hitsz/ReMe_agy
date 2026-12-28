@@ -1,0 +1,8 @@
+extends: default_as
+jobs:
+  connector-harness.watch_codex:
+    enabled: false
+  connector-harness.watch_claude:
+    enabled: false
+  connector-harness.watch_antigravity:
+    enabled: true

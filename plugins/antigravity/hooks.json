@@ -1,0 +1,11 @@
+{
+  "reme-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 scripts/session_start_recall.py",
+        "timeout": 5
+      }
+    ]
+  }
+}
